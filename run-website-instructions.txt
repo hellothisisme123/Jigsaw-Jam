@@ -1,0 +1,29 @@
+to install and setup mariadb you need mariadb-10.11.6-winx64.msi
+
+You must be on windows
+Install and setup the MariaDB server files - already done on my (ashley) first pc
+    install the msi in the db folder
+    open up cmd
+    mariadb -u root -p
+    Ashley1066 is the password for the one on my (ashley) first pc
+    CREATE DATABASE Jigsaw_Jam;
+    EXIT;
+    mysql -u root -p Jigsaw_Jam < OneDrive\Documents\GitHub\Jigsaw-Jam\db\mariadb-backup.sql
+        the file path is for the backup file
+    add the user "abc" with password "123" like in the server.js file
+        ALTER USER 'abc'@'localhost' iDENTIFIED VIA mysql_native_password USING PASSWORD('abc_password');
+        CREATE USER 'abc'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('123');
+        GRANT ALL PRIVILEGES ON Jigsaw_Jam.* TO 'abc'@'localhost';
+        FLUSH PRIVILEGES;
+
+Run MariaDB
+    win+r    services.msc
+    find MariaDB
+    right click and hit start
+
+Run node server
+    create new terminal
+    type "npm install"
+    type "node server.js"
+
+Run live server
